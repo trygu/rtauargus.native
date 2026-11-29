@@ -22,10 +22,14 @@ test_that("cluster progress can be suppressed", {
 
 test_that("unachievable dimension limits use suppressible diagnostics", {
   data(datatest1, envir = environment())
+  work_dir <- tempfile("rta_limits_")
+  dir.create(work_dir)
+  on.exit(unlink(work_dir, recursive = TRUE), add = TRUE)
   totals <- setNames(rep("Total", 4), c("A10", "treff", "type_distrib", "cj"))
   expect_output(result <- suppressMessages(reduce_dims(
     dfs = datatest1, dfs_name = "diagnostic", totcode = totals, limit = 1,
-    nb_tab_option = "smart", verbose = FALSE, sep_dir = FALSE
+    nb_tab_option = "smart", verbose = FALSE, sep_dir = FALSE,
+    hrc_dir = work_dir
   )), NA)
   expect_type(result, "list")
 })
