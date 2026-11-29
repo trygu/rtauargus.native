@@ -8,16 +8,6 @@
 #'
 #' @return A logical value: `TRUE` if at least one non-total value exists, otherwise `FALSE`.
 #'
-#' @examples
-#' \dontrun{
-#' df <- data.frame(
-#'   col1 = c("A", "B", "TOTAL"),
-#'   col2 = c("X", "TOTAL", "TOTAL")
-#' )
-#' contains_non_total(df, c("TOTAL"))
-#' # Returns TRUE
-#' }
-#'
 #' @importFrom dplyr summarise
 #'
 contains_non_total <- function(data, totals) {
@@ -34,12 +24,6 @@ contains_non_total <- function(data, totals) {
 #'
 #' @return A list of combinations, where each combination is a character vector of key names.
 #'
-#' @examples
-#' \dontrun{
-#' criteria <- list(key1 = "value1", key2 = "value2", key3 = "value3")
-#' get_combinations(criteria)
-#' # Returns a list of combinations: c("key1"), c("key2"), c("key3"), c("key1", "key2"), ...
-#' }
 get_combinations <- function(criteria) {
   keys <- names(criteria)
   unlist(lapply(1:length(keys), function(k) combn(keys, k, simplify = FALSE)), recursive = FALSE)
@@ -58,17 +42,6 @@ get_combinations <- function(criteria) {
 #'
 #' @return A filtered data frame where rows meet the specified criteria and exclude the subset keys.
 #'
-#' @examples
-#' \dontrun{
-#' df <- data.frame(
-#'   col1 = c("A", "B", "TOTAL"),
-#'   col2 = c("X", "TOTAL", "Y"),
-#'   col3 = c("Z", "Z", "Z")
-#' )
-#' criteria <- list(col1 = "TOTAL", col2 = "TOTAL", col3 = "TOTAL")
-#' filter_on_marginal_of_spanning_var(df, criteria, subset_keys = c("col1", "col2"))
-#' # Filters the data frame based on the criteria and subset_keys.
-#' }
 filter_on_marginal_of_spanning_var <- function(data, criteria, subset_keys) {
   # Create filter expressions for subset_keys with ==
   filter_expr_in <- purrr::map2(
@@ -138,7 +111,7 @@ format_template <- function(data,indicator_column,spanning_var_tot,field_columns
   # each modality of field variables can be treated independently
   list_df_field <- split(data,data$field)
   list_metadata <- purrr::imap(list_df_field, function(df_field,field_name){
-    cat(paste("treating the field",field_name,"\n"))
+    message("treating the field ", field_name)
     # if there is no link between the indicators, then they can all be treated independently
     list_df_indicator <- split(df_field,df_field %>% select(!!indicator_column))
     list_df_metadata <- purrr::imap(list_df_indicator, function(df_indicator,indicator_name){

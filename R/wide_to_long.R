@@ -14,8 +14,9 @@
 #'   Rows where the names of "spanning" and "hrc_spanning" do not match, or where
 #'   `spanning` values are NA, are filtered out.
 #'
+#' @export
 #' @examples
-#' \dontrun{
+#'
 #' data(metadata_pizza_lettuce)
 #'
 #' # View the structure of the original data
@@ -26,7 +27,7 @@
 #'
 #' # View the structure of the resulting data
 #' str(metadata_pizza_lettuce_long)
-#' }
+#'
 #'
 wide_to_long <- function(df_metadata){
   df_metadata_long <- df_metadata %>%

@@ -38,16 +38,4 @@ and which do not. Tables with complete combinations are merged into a single
 row; tables with incomplete combinations are kept as standalone rows with
 their original spannings.
 }
-\examples{
-\dontrun{
-list_groups <- split(df_with_group, df_with_group$group)
-
-df_eq_initial_spannings <- purrr::map(list_groups, function(df_group) {
-  regroup_tables(df_group, spanning_combination_group)
-}) |>
-  purrr::compact() |>
-  dplyr::bind_rows()
-}
-
-}
 \keyword{internal}

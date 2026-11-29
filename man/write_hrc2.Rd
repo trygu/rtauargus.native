@@ -245,85 +245,18 @@ If relevant, you could fill in with the value of the previous column}
 }
 
 \examples{
-# 1. Standard example. Table will be written on your working directory.
-# Exemple standard. La table sera écrite dans votre répertoire de travail.
+work_dir <- tempfile("tauargus_example_")
+dir.create(work_dir)
 astral <- data.frame(
-  type      = c("planet", "planet", "star", "star", "star", "other", "other"),
-  details   = c(
-    "telluric", "gasgiant", "bluestar", "whitedwarf",
-    "reddwarf", "blackhole", "pulsar")
+  type = c("planet", "planet", "star", "star"),
+  details = c("telluric", "gasgiant", "bluestar", "whitedwarf")
 )
-\dontrun{
-path <- write_hrc2(astral)
-read.table(path)
-}
+path <- write_hrc2(astral, file_name = file.path(work_dir, "astral"))
+readLines(path)
 
-# Note that line order was changed ('other' comes before 'planet'), to no
-# consequence whatsoever for Tau-Argus.
-# Remarque : l'ordre des lignes a été modifié ('other' arrive avant 'planet'),
-# ce qui n'a aucune conséquence pour Tau-Argus.
-
-# Wrong column order:
-# Mauvais ordonnancement des colonnes :
-astral_inv <- data.frame(
-  details = c(
-    "telluric", "gasgiant", "bluestar", "whitedwarf",
-    "reddwarf", "blackhole", "pulsar"),
-    type = c("planet", "planet", "star", "star", "star", "other", "other")
-)
-\dontrun{
-path <- write_hrc2(astral_inv)
-read.table(path)
-}
-
-# Because of the inverted order, everything is written backwards : planet is a
-# subtype of gasgiant, etc.
-# À cause de l'inversion des colonnes, tout est écrit à l'envers : planet est
-# devenu une sous-catégorie de gasgiant, par exemple.
-
-# Correction :
-\dontrun{
-path <- write_hrc2(astral_inv, rev = TRUE)
-read.table(path)
-}
-
-# 2.1 Sparse case
-# Cas creux
-astral_sparse <- data.frame(
-  type      = c("planet", NA, "star", NA, NA, "other", NA),
-  details   = c(
-    "telluric", "gasgiant", "bluestar", "whitedwarf",
-    "reddwarf", "blackhole", "pulsar")
-)
-# NAs in general are risky, but, in this case, the function works well.
-# Les valeurs manquantes causent un risque, mais, dans ce genre de cas,
-# la fonction a le comportement attendu.
-\dontrun{
-path <- write_hrc2(astral_sparse)
-read.table(path)
-}
-
-# 2.2 Non-uniform depth
-# Hiérarchie non-uniforme
-astral_nu <- data.frame(
-  type      = c("planet", "planet", "star", "other", "other"),
-  details  = c("telluric", "gasgiant", NA, "blackhole", "pulsar")
-)
-# The following code will generate an error
-# (see section Details about correspondence table & .hrc)
-\dontrun{
-path <- write_hrc2(astral_nu)
-}
-#To fix the issue, you have to fill in the NAs beforehand.
-
-astral_nu_fill <- data.frame(
-  type      = c("planet", "planet", "star", "other", "other"),
-  details  = c("telluric", "gasgiant", "star", "blackhole", "pulsar")
-)
-# The following code will work
-\dontrun{
-path <- write_hrc2(astral_nu_fill)
-read.table(path)
-}
-
+# A hierarchy with an unfilled level is invalid.
+incomplete <- astral
+incomplete$details[1] <- NA
+try(write_hrc2(incomplete, file_name = file.path(work_dir, "incomplete")))
+unlink(work_dir, recursive = TRUE)
 }

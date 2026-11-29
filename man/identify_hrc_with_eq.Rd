@@ -42,18 +42,15 @@ equation (specified in the \code{hrc_indicator} column) are grouped together, an
 a new grouping variable is created.
 }
 \examples{
-\dontrun{
-data(metadata_pizza_lettuce)
-
-metadata_pizza_lettuce_long <- wide_to_long(metadata_pizza_lettuce)
- df_eq_ex <- data.frame(
- eq_name = c("eq1"),
- eq_indicator = c("ca_salades = ca_batavia + ca_mache"),
- unit = c("EUR"))
-
-list_hrc_identified <- identify_hrc(metadata_pizza_lettuce_long, df_eq_ex)
-
-str(list_hrc_identified)
-}
-
+metadata <- data.frame(
+  table_name = c("total", "part_b", "part_c"),
+  field = NA_character_, hrc_field = NA_character_,
+  indicator = c("A", "B", "C"), hrc_indicator = NA_character_,
+  spanning_1 = "age", hrc_spanning_1 = NA_character_
+)
+metadata_long <- wide_to_long(metadata)
+equations <- data.frame(eq_name = "eq1", eq_indicator = "A = B + C",
+                        unit = "EUR")
+result <- identify_hrc_with_eq(metadata_long, equations)
+str(result)
 }

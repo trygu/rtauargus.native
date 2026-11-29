@@ -1,6 +1,6 @@
 Package: rtauargus.native
 Type: Package
-Title: Using Tau-Argus from R
+Title: Statistical Disclosure Control Using 'Tau-Argus'
 Language: fr
 Version: 1.3.6-0.8.5
 Depends: R (>= 4.1.0)
