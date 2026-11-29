@@ -19,3 +19,13 @@ test_that("cluster progress can be suppressed", {
   expect_output(result <- suppressMessages(split_in_clusters(hierarchies)), NA)
   expect_type(result, "list")
 })
+
+test_that("unachievable dimension limits use suppressible diagnostics", {
+  data(datatest1, envir = environment())
+  totals <- setNames(rep("Total", 4), c("A10", "treff", "type_distrib", "cj"))
+  expect_output(result <- suppressMessages(reduce_dims(
+    dfs = datatest1, dfs_name = "diagnostic", totcode = totals, limit = 1,
+    nb_tab_option = "smart", verbose = FALSE, sep_dir = FALSE
+  )), NA)
+  expect_type(result, "list")
+})
