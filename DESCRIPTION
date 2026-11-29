@@ -97,8 +97,8 @@ Authors@R: c(
     ),
     person(
       family = "ERGO-Code",
-      role = "ctb",
-      comment = "HiGHS solver"
+      role = c("ctb", "cph"),
+      comment = "HiGHS solver, IPX and BasicLU"
     )
   )
 Description: Protects statistical tables using the native Tau-Argus
