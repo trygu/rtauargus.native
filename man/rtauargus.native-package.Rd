@@ -4,7 +4,7 @@
 \name{rtauargus.native-package}
 \alias{rtauargus.native}
 \alias{rtauargus.native-package}
-\title{rtauargus.native: Using Tau-Argus from R}
+\title{rtauargus.native: Statistical Disclosure Control Using 'Tau-Argus'}
 \description{
 Protects statistical tables using the native Tau-Argus engine and the HiGHS solver, both bundled in the distribution. Retains the high-level interface developed by INSEE; usage follows the original rtauargus package. Two differences from the original: no TauArgus.exe is required (cross-platform native engine), and audit() reports the realized bounds of a table, the native alternative to intervalle.exe.
 }
@@ -13,6 +13,7 @@ Useful links:
 \itemize{
   \item \url{https://github.com/trygu/rtauargus.native}
   \item \url{https://github.com/trygu/tauargus-engine}
+  \item \url{https://github.com/inseefrlab/rtauargus}
   \item \url{https://inseefrlab.github.io/rtauargus/}
   \item Report bugs at \url{https://github.com/trygu/rtauargus.native/issues}
 }
@@ -37,6 +38,12 @@ Authors:
 Other contributors:
 \itemize{
   \item  Institut National de la Statistique et des Études Économiques [copyright holder]
+  \item Peter-Paul de Wolf (Tau-Argus core, HiTaS and rounder) [contributor]
+  \item Anco Hundepool (Original Tau-Argus) [contributor]
+  \item Sarah Giessing (GHMITER and audit) [contributor]
+  \item Jordi Castro (Network solutions and CTA) [contributor]
+  \item Matteo Fischetti (CSP library) [contributor]
+  \item  ERGO-Code (HiGHS solver) [contributor]
 }
 
 }

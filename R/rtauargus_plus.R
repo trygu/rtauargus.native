@@ -110,15 +110,20 @@
 #'   `rtauargus_plus`.
 #'
 #' @examples
-#' \dontrun{
-#' # example of ?rtauargus, with an (artificial) repetition of the crossings
-#' rtauargus_plus(
-#'   grp_size         = 6, # (pour lancer les 12 croisements en 2 appels)
-#'   microdata        = data.frame(V1 = c("A", "A", "B", "C", "A"), V2 = "Z"),
-#'   explanatory_vars = rep(list("V1", "V2", c("V1", "V2")), times = 4),
-#'   safety_rules     = "FREQ(3,10)",
-#'   suppress         = "GH(.,100)"
-#' )}
+#' work_dir <- tempfile("tauargus_example_")
+#' dir.create(work_dir)
+#' result <- rtauargus_plus(
+#'   grp_size = 2,
+#'   microdata = data.frame(V1 = c("A", "A", "B", "C", "A"),
+#'                          V2 = "Z", amount = c(10, 20, 30, 40, 50)),
+#'   explanatory_vars = list("V1", "V2", c("V1", "V2")),
+#'   safety_rules = "FREQ(3,10)", suppress = "OPT(.,0)",
+#'   response_var = "amount",
+#'   logbook = file.path(work_dir, "logbook.txt"),
+#'   import = TRUE, verbose = FALSE
+#' )
+#' str(result)
+#' unlink(work_dir, recursive = TRUE)
 #' @export
 
 rtauargus_plus <- function(grp_size = 5,

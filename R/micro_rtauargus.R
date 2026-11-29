@@ -99,14 +99,23 @@
 #'   nombre de tableaux (au prix de quelques restrictions d'usage).)
 #'
 #' @examples
-#' \dontrun{
-#' rtauargus(
-#'   microdata = data.frame(V1 = c("A", "A", "B", "C", "A"), V2 = "Z"),
+#' work_dir <- tempfile("tauargus_example_")
+#' dir.create(work_dir)
+#' result <- micro_rtauargus(
+#'   microdata = data.frame(V1 = c("A", "A", "B", "C", "A"),
+#'                          V2 = "Z", amount = c(10, 20, 30, 40, 50)),
 #'   explanatory_vars = c("V1", "V2"),
-#'   safety_rules = "FREQ(3,10)",
-#'   suppress = "GH(.,100)",
-#'   output_options = "AS+" # (example of optional parameter for micro_arb)
-#' )}
+#'   safety_rules = "FREQ(3,10)", suppress = "OPT(.,0)",
+#'   response_var = "amount",
+#'   asc_filename = file.path(work_dir, "micro.asc"),
+#'   rda_filename = file.path(work_dir, "micro.rda"),
+#'   arb_filename = file.path(work_dir, "micro.arb"),
+#'   output_names = file.path(work_dir, "protected.csv"),
+#'   logbook = file.path(work_dir, "logbook.txt"),
+#'   import = TRUE, verbose = FALSE
+#' )
+#' str(result)
+#' unlink(work_dir, recursive = TRUE)
 #' @export
 
 micro_rtauargus <- function(microdata,

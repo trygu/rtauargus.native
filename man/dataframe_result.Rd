@@ -37,7 +37,7 @@ into a single dataframe. It includes an additional column, \code{cluster}, to id
 the cluster each table belongs to.
 }
 \examples{
-\dontrun{
+
 # Example data
 data(metadata_pizza_lettuce)
 
@@ -63,10 +63,10 @@ list_independent_tables <- grp_tab_in_cluster(list_split, list_translation_table
 list_tab_to_treat <- tab_to_treat(list_independent_tables)
 
 # Create a dataframe with a cluster id
-dataframe_cluster_id <- dataframe_result(list_tab_to_treat)
+dataframe_cluster_id <- dataframe_result(list_tab_to_treat, list_hrc_identified)
 
 # View the result dataframe
 dataframe_cluster_id
-}
+
 
 }

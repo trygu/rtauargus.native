@@ -111,82 +111,24 @@ It's a boolean variable, whether the cell has to be masked or not.
 Manages the secondary secret of a list of tables
 }
 \examples{
-library(rtauargus.native)
-library(dplyr)
-data(turnover_act_size)
-data(turnover_act_cj)
-data(activity_corr_table)
-
-#0-Making hrc file of business sectors ----
-hrc_file_activity <- activity_corr_table \%>\%
-  write_hrc2(file_name = file.path(tempdir(), "hrc", "activity"))
-
-#1-Prepare data ----
-#Indicate whether each cell complies with the primary rules
-#Boolean variable created is TRUE if the cell doesn't comply.
-#Here the frequency rule is freq in (0;3)
-#and the dominance rule is NK(1,85)
-list_data_2_tabs <- list(
-  act_size = turnover_act_size,
-  act_cj = turnover_act_cj
-) \%>\%
-purrr::map(
-  function(df){
-    df \%>\%
-      mutate(
-        is_secret_freq = N_OBS > 0 & N_OBS < 3,
-        is_secret_dom = ifelse(MAX == 0, FALSE, MAX/TOT>0.85),
-        is_secret_prim = is_secret_freq | is_secret_dom
-      )
-  }
+work_dir <- tempfile("tauargus_example_")
+dir.create(work_dir)
+tab <- data.frame(
+  region = rep(c("01", "02", "Total"), each = 3),
+  size = rep(c("small", "large", "Total"), 3),
+  value = c(100, 50, 150, 30, 20, 50, 130, 70, 200),
+  freq = c(10, 5, 15, 2, 5, 7, 12, 10, 22)
 )
-\dontrun{
-options(
-  rtauargus.tauargus_exe =
-    "Y:/Logiciels/TauArgus/TauArgus4.2.3/TauArgus.exe"
+tab$primary <- tab$freq > 0 & tab$freq < 3
+result <- tab_multi_manager(
+  list_tables = list(first = tab, second = tab),
+  list_explanatory_vars = list(first = c("region", "size"),
+                               second = c("region", "size")),
+  dir_name = work_dir, secret_var = "primary", totcode = "Total",
+  value = "value", freq = "freq", verbose = FALSE
 )
-res_1 <- tab_multi_manager(
-  list_tables = list_data_2_tabs,
-  list_explanatory_vars = list(
-    act_size = c("ACTIVITY", "SIZE"),
-    act_cj = c("ACTIVITY", "CJ")
-  ),
-  hrc = c(ACTIVITY = hrc_file_activity),
-  dir_name = "tauargus_files",
-  value = "TOT",
-  freq = "N_OBS",
-  secret_var = "is_secret_prim",
-  totcode =  "Total"
-)
-
-
-# With the reduction dimensions feature
-
-data("datatest1")
-data("datatest2")
-
-datatest2b <- datatest2 \%>\%
-  filter(cj == "Total", treff == "Total", type_distrib == "Total") \%>\%
-  select(-cj, -treff, -type_distrib)
-
-str(datatest2b)
-
-res <- tab_multi_manager(
-  list_tables = list(d1 = datatest1, d2 = datatest2b),
-    list_explanatory_vars = list(
-        d1 = names(datatest1)[1:4],
-        d2 = names(datatest2b)[1:2]
-    ),
- dir_name = "tauargus_files",
- value = "pizzas_tot_abs",
- freq = "nb_obs_rnd",
- secret_var = "is_secret_prim",
- totcode =  "Total",
- split_tab = TRUE
-)
-
-}
-
+str(result)
+unlink(work_dir, recursive = TRUE)
 }
 \seealso{
 \code{tab_rtauargus2}
