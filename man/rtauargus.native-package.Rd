@@ -43,7 +43,7 @@ Other contributors:
   \item Sarah Giessing (GHMITER and audit) [contributor]
   \item Jordi Castro (Network solutions and CTA) [contributor]
   \item Matteo Fischetti (CSP library) [contributor]
-  \item  ERGO-Code (HiGHS solver) [contributor]
+  \item  ERGO-Code (HiGHS solver, IPX and BasicLU) [contributor, copyright holder]
 }
 
 }
