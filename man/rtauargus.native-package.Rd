@@ -38,9 +38,11 @@ Authors:
 Other contributors:
 \itemize{
   \item  Institut National de la Statistique et des Études Économiques [copyright holder]
-  \item Peter-Paul de Wolf (Tau-Argus core, HiTaS and rounder) [contributor]
+  \item Peter-Paul de Wolf \email{pp.dewolf@cbs.nl} (HiTaS modular approach and Tau-Argus C code (Statistics Netherlands)) [contributor]
   \item Anco Hundepool (Original Tau-Argus) [contributor]
-  \item Sarah Giessing (GHMITER and audit) [contributor]
+  \item Sarah Giessing \email{sarah.giessing@destatis.de} (GHMITER hypercube method (Destatis)) [contributor]
+  \item Dietz Repsilber (GHMITER hypercube method (Destatis)) [contributor]
+  \item IT Nordrhein-Westfalen (GHMITER) [copyright holder]
   \item Jordi Castro (Network solutions and CTA) [contributor]
   \item Matteo Fischetti (CSP library) [contributor]
   \item  M.D. Montes de Oca (CSP library) [contributor, copyright holder]

@@ -71,8 +71,9 @@ Authors@R: c(
     ),
     person(
     "Peter-Paul", "de Wolf",
+    email = "pp.dewolf@cbs.nl",
     role = "ctb",
-    comment = "Tau-Argus core, HiTaS and rounder"
+    comment = "HiTaS modular approach and Tau-Argus C code (Statistics Netherlands)"
     ),
     person(
     "Anco", "Hundepool",
@@ -81,8 +82,19 @@ Authors@R: c(
     ),
     person(
     "Sarah", "Giessing",
+    email = "sarah.giessing@destatis.de",
     role = "ctb",
-    comment = "GHMITER and audit"
+    comment = "GHMITER hypercube method (Destatis)"
+    ),
+    person(
+    "Dietz", "Repsilber",
+    role = "ctb",
+    comment = "GHMITER hypercube method (Destatis)"
+    ),
+    person(
+    family = "IT Nordrhein-Westfalen",
+    role = "cph",
+    comment = "GHMITER"
     ),
     person(
     "Jordi", "Castro",
