@@ -43,6 +43,9 @@ Other contributors:
   \item Sarah Giessing (GHMITER and audit) [contributor]
   \item Jordi Castro (Network solutions and CTA) [contributor]
   \item Matteo Fischetti (CSP library) [contributor]
+  \item  M.D. Montes de Oca (CSP library) [contributor, copyright holder]
+  \item  J.J. Salazar (CSP and CRP libraries) [contributor, copyright holder]
+  \item  Statistics Netherlands (Tau-Argus core, HiTaS and rounder) [contributor, copyright holder]
   \item  ERGO-Code (HiGHS solver, IPX and BasicLU) [contributor, copyright holder]
 }
 
