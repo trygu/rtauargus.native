@@ -257,7 +257,14 @@ tauargus_search_roots <- function() {
 detect_tauargus_exe <- function(roots = tauargus_search_roots()) {
 
   on_path <- Sys.which("TauArgus")
-  if (nzchar(on_path)) return(gsub("\\\\", "/", unname(on_path)))
+  if (nzchar(on_path)) {
+    # Case-insensitive file systems (macOS) resolve a different binary on
+    # the PATH, e.g. the pytauargus CLI "tauargus"; require the exact name.
+    name <- basename(normalizePath(on_path))
+    if (name %in% c("TauArgus", "TauArgus.exe")) {
+      return(gsub("\\\\", "/", unname(on_path)))
+    }
+  }
 
   if (!length(roots)) return("")
 

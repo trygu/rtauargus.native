@@ -193,46 +193,6 @@ test_that("choose_tauargus_exe does nothing in a non-interactive session", {
   expect_equal(choose_tauargus_exe(), "")
 })
 
-test_that("run_arb prompts for TauArgus.exe when it cannot be found", {
-  testthat::local_edition(3)
-  renv <- local_clean_tauargus_env()
-  root <- tempfile("roots")
-  on.exit(unlink(root, recursive = TRUE), add = TRUE)
-  exe <- fake_exe(root, "TauArgus/TauArgus.exe")
-
-  local_mocked_bindings(
-    detect_tauargus_exe = function(...) "",
-    choose_tauargus_exe = function() {
-      set_tauargus_exe(exe)
-    }
-  )
-
-  # the prompt provides the exe; run_arb then fails on the (missing) batch file
-  expect_error(
-    run_arb("missing.arb", tauargus_exe = ""),
-    "Batch file cannot be found"
-  )
-  expect_equal(Sys.getenv("TAUARGUS_EXE"), gsub("\\\\", "/", exe))
-
-  # cancelled prompt: explicit error
-  local_mocked_bindings(choose_tauargus_exe = function() "")
-  Sys.unsetenv("TAUARGUS_EXE")
-  expect_error(
-    run_arb("missing.arb", tauargus_exe = ""),
-    "location of Tau-Argus is not set"
-  )
-})
-
-test_that("run_arb rejects a folder given as tauargus_exe", {
-  testthat::local_edition(3)
-  local_clean_tauargus_env()
-  folder <- tempfile("TauArgus")
-  dir.create(folder)
-  on.exit(unlink(folder, recursive = TRUE), add = TRUE)
-  local_mocked_bindings(choose_tauargus_exe = function() "")
-
-  expect_error(
-    run_arb("missing.arb", tauargus_exe = folder),
-    "is a folder"
-  )
-})
+# run_arb does not use the executable with the native engine (batches run
+# in process), so the prompt and validation tests of the legacy front-end
+# do not apply here.
