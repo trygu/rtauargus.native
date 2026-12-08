@@ -84,6 +84,31 @@ test_that("run_arb() completes without any TauArgus executable", {
   expect_identical(lines[6], '"  9",-,-,-,-')
 })
 
+test_that("run_arb() accepts the cost sentinel -1 in SPECIFYTABLE", {
+  skip_if(!file.exists(file.path(fx, "ex.asc")) ||
+            !file.exists(file.path(fx, "ex.rda")),
+          "engine fixtures not available")
+
+  # issue #65: cost_var = "-1" is a native sentinel (mapped in
+  # engine_run.R), not a variable name; the pre-flight rda check must
+  # not reject it as missing metadata.
+  out_csv <- file.path(tempdir(), "run_arb_cost_sentinel.csv")
+  arb <- tempfile(fileext = ".arb")
+  writeLines(c(
+    sprintf('<OPENMICRODATA> "%s"', file.path(fx, "ex.asc")),
+    sprintf('<OPENMETADATA> "%s"', file.path(fx, "ex.rda")),
+    '<SPECIFYTABLE> "Size""Reg"|"Amt"||"-1"',
+    "<SAFETYRULE> NK(2,50)|NK(0,0)",
+    "<READMICRODATA>",
+    "<SUPPRESS> RND(1, 10000)",
+    sprintf('<WRITETABLE> (1,1,,\"%s\")', out_csv),
+    "<GOINTERACTIVE>"
+  ), arb)
+
+  expect_no_error(suppressMessages(run_arb(arb)))
+  expect_true(file.exists(out_csv))
+})
+
 test_that("run_arb() keeps its pre-flight checks", {
   skip_if(!file.exists(file.path(fx, "ex.asc")) ||
             !file.exists(file.path(fx, "ex.rda")),
