@@ -117,7 +117,7 @@ SystemRequirements: CMake >= 3.16 and a C++ compiler; the
     package builds the bundled tauargus-engine native sources
     and HiGHS (1.15.1) from its own sources at install time.
 NeedsCompilation: yes
-Config/tauargus/engine: 1361c8db5b0610797886552ca99f118cc890d04a (HiGHS 1.15.1)
+Config/tauargus/engine: 5ff9fd8f5b934cbe406331328f3b14465af676e7 (HiGHS 1.15.1)
 License: EUPL
 Encoding: UTF-8
 LazyData: true
