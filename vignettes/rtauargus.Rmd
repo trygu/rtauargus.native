@@ -115,15 +115,13 @@ When loading the package, the console displays some information:
 library(rtauargus.native)
 ```
 
-In particular, a plausible location for the &tau;-Argus software is
-predefined. This can be changed for the duration of the R session, as follows:
-
-
-``` r
-loc_tauargus <- "Y:/Logiciels/TauArgus/TauArgus4.2.3/TauArgus.exe"
-
-options(rtauargus.tauargus_exe = loc_tauargus)
-```
+In particular, the output mentions the location of the &tau;-Argus
+software. The native engine runs batches in process, without
+TauArgus.exe, so no location is needed. For workflows that still use
+the executable, the location is read from the `TAUARGUS_EXE`
+environment variable and can be set with `set_tauargus_exe()`
+(`install = TRUE` to save it in `.Renviron`);
+`get_tauargus_exe()` returns the location currently in use.
 
 
 With this small adjustment done, the package is ready to be used.

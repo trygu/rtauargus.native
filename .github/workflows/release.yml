@@ -439,7 +439,8 @@ jobs:
             pkgs <- c("purrr", "dplyr", "tidyr", "data.table", "gdata",
                       "stringr", "rlang", "zoo", "sdcHierarchies",
                       "igraph", "lifecycle", "testthat", "knitr",
-                      "rmarkdown", "visNetwork", "tictoc")
+                      "rmarkdown", "visNetwork", "tictoc", "rstudioapi",
+                      "withr")
             install.packages(pkgs, repos = "https://cloud.r-project.org")
             missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1),
                                     quietly = TRUE)]
