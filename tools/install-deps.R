@@ -8,7 +8,8 @@
 pkgs <- c(
   "purrr", "dplyr", "tidyr", "data.table", "gdata", "stringr",
   "rlang", "zoo", "sdcHierarchies", "igraph", "lifecycle",
-  "testthat", "knitr", "rmarkdown", "visNetwork", "tictoc"
+  "testthat", "knitr", "rmarkdown", "visNetwork", "tictoc",
+  "rstudioapi", "withr"
 )
 
 install.packages(pkgs, repos = "https://cloud.r-project.org")
