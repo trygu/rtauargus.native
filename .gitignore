@@ -47,3 +47,7 @@ build/
 
 # local code-intelligence index (regenerable)
 .gitnexus/
+
+# Python bytecode caches (build artifacts, never commit)
+__pycache__/
+*.pyc
