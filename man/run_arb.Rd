@@ -75,8 +75,11 @@ The batch is executed in-process by the bundled native engine
 (\code{tauargus-engine}): no Tau-Argus installation or executable is
 required on the workstation.
 
-The arguments \code{tauargus_exe}, \code{logbook}, \code{verbose} and \code{...} are kept
-for backward compatibility and are no longer used.
+The location of the TauArgus.exe program is read from the
+\code{TAUARGUS_EXE} environment variable (see
+\code{\link[=set_tauargus_exe]{set_tauargus_exe()}}) or the \code{rtauargus.tauargus_exe} option, but the
+native engine runs batches in process, so the argument \code{tauargus_exe} is
+kept for backward compatibility and is no longer used.
 
 Checks are made before the actual launching of the engine:
 existence of the asc and rda files, of the folders where
@@ -89,8 +92,12 @@ Le batch est execute par le moteur natif empaqueté (\code{tauargus-engine})
 en cours de processus : aucune installation de Tau-Argus ni executable
 n'est requise sur le poste de travail.
 
-Les arguments \code{tauargus_exe}, \code{logbook}, \code{verbose} et \code{...} sont conserves
-pour compatibilite et ne sont plus utilises.
+L'emplacement du programme TauArgus.exe est lu dans la variable
+d'environnement \code{TAUARGUS_EXE} (voir
+\code{\link[=set_tauargus_exe]{set_tauargus_exe()}}) ou dans l'option
+\code{rtauargus.tauargus_exe}, mais le moteur natif execute les batches en
+cours de processus : l'argument \code{tauargus_exe} est conserve pour
+compatibilite et n'est plus utilise.
 
 Des vérifications sont effectuées avant le lancement effectif du moteur :
 existence des fichiers asc et rda, des dossiers où

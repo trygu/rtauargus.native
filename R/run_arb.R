@@ -183,8 +183,11 @@ unquote <- function(s) sub("^[\"'](.+)[\"']$", "\\1", s)
 #' (`tauargus-engine`): no Tau-Argus installation or executable is
 #' required on the workstation.
 #'
-#' The arguments `tauargus_exe`, `logbook`, `verbose` and `...` are kept
-#' for backward compatibility and are no longer used.
+#' The location of the TauArgus.exe program is read from the
+#' `TAUARGUS_EXE` environment variable (see [set_tauargus_exe()]) or the
+#' `rtauargus.tauargus_exe` option, but the native engine runs batches in
+#' process, so the argument `tauargus_exe` is kept for backward
+#' compatibility and is no longer used.
 #'
 #' Checks are made before the actual launching of the engine:
 #' existence of the asc and rda files, of the folders where
@@ -197,8 +200,11 @@ unquote <- function(s) sub("^[\"'](.+)[\"']$", "\\1", s)
 #' en cours de processus : aucune installation de Tau-Argus ni executable
 #' n'est requise sur le poste de travail.
 #'
-#' Les arguments `tauargus_exe`, `logbook`, `verbose` et `...` sont conserves
-#' pour compatibilite et ne sont plus utilises.
+#' L'emplacement du programme TauArgus.exe est lu dans la variable
+#' d'environnement `TAUARGUS_EXE` (voir [set_tauargus_exe()]) ou dans
+#' l'option `rtauargus.tauargus_exe`, mais le moteur natif execute les
+#' batches en cours de processus : l'argument `tauargus_exe` est conserve
+#' pour compatibilite et n'est plus utilise.
 #'
 #' Des vérifications sont effectuées avant le lancement effectif du moteur :
 #' existence des fichiers asc et rda, des dossiers où
@@ -270,7 +276,6 @@ run_arb <- function(
   # valeur par défaut du package si option vide ................
 
   if(is.null(missing_dir)) missing_dir <- op.rtauargus$rtauargus.missing_dir
-  if(is.null(tauargus_exe)) tauargus_exe <- op.rtauargus$rtauargus.tauargus_exe
   if(is.null(logbook)) logbook <- "logbook.txt"
   if(is.null(show_batch_console)){
     show_batch_console <- op.rtauargus$rtauargus.show_batch_console

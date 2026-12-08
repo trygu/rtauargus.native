@@ -172,10 +172,8 @@ library(rtauargus.native)
 
 
 ```r
-options(
-  rtauargus.tauargus_exe =
-    "Y:/Logiciels/TauArgus/TauArgus4.2.3/TauArgus.exe"
-)
+# Le moteur natif execute les batches sans TauArgus.exe ; aucun
+# emplacement n'est nécessaire ici.
 ```
 
 
