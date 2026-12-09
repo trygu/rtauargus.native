@@ -121,6 +121,13 @@ library(rtauargus.native)
 prebuilt tarball installs as a source package, so the argument is
 omitted.
 
+For workflows that still drive the legacy Tau-Argus executable through
+the upstream package, `set_tauargus_exe()` and `get_tauargus_exe()`
+manage the executable location: it is read from the `TAUARGUS_EXE`
+environment variable (settable in `.Renviron`), with auto-detection and
+an interactive file chooser as fallbacks. The bundled native engine
+does not need the executable.
+
 Source installation for supported R versions (builds the bundled engine
 at install time):
 

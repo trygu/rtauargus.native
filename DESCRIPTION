@@ -20,7 +20,9 @@ Suggests:
     testthat,
     knitr,
     rmarkdown,
+    rstudioapi,
     visNetwork,
+    withr,
     tictoc
 Authors@R: c(
     person(
@@ -115,7 +117,7 @@ SystemRequirements: CMake >= 3.16 and a C++ compiler; the
     package builds the bundled tauargus-engine native sources
     and HiGHS (1.15.1) from its own sources at install time.
 NeedsCompilation: yes
-Config/tauargus/engine: 1361c8db5b0610797886552ca99f118cc890d04a (HiGHS 1.15.1)
+Config/tauargus/engine: 5ff9fd8f5b934cbe406331328f3b14465af676e7 (HiGHS 1.15.1)
 License: EUPL
 Encoding: UTF-8
 LazyData: true
@@ -128,6 +130,6 @@ BugReports: https://github.com/trygu/rtauargus.native/issues
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
 Config/rtauargus/upstream-version: 1.3.6
-Config/rtauargus/upstream-revision: 2a1e6b158aded6799d559d124bda163f9029499d
+Config/rtauargus/upstream-revision: 4228600c27b6be8eb6b6218ad502a1e623f68d88
 Config/tauargus/native-version: 0.8.7
 Config/tauargus/linkage: static
