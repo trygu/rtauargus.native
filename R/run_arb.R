@@ -160,7 +160,7 @@ display_console <- function (
       error_message<-error_df[debut_error2[1,]:fin_error-1,]
       error_message<-error_df[debut_error2[1,]:fin_error-1,]
 
-      writeLines(error_message)
+      message(paste(error_message, collapse = "\n"))
     }
   }
 }
@@ -250,11 +250,37 @@ unquote <- function(s) sub("^[\"'](.+)[\"']$", "\\1", s)
 #' @inheritSection micro_asc_rda See also
 #'
 #' @examples
-#' \dontrun{
-#'
-#' micro_arb("my_batch.arb")
-#' }
-#'
+#' work_dir <- tempfile("tauargus_example_")
+#' dir.create(work_dir)
+#' tab <- data.frame(
+#'   region = rep(c("01", "02", "Total"), each = 3),
+#'   size = rep(c("small", "large", "Total"), 3),
+#'   value = c(100, 50, 150, 30, 20, 50, 130, 70, 200),
+#'   freq = c(10, 5, 15, 2, 5, 7, 12, 10, 22)
+#' )
+#' tab$primary <- tab$freq > 0 & tab$freq < 3
+#' paths <- tab_rda(
+#'   tabular = tab,
+#'   tab_filename = file.path(work_dir, "example.tab"),
+#'   rda_filename = file.path(work_dir, "example.rda"),
+#'   hst_filename = file.path(work_dir, "example.hst"),
+#'   explanatory_vars = c("region", "size"),
+#'   secret_var = "primary", value = "value", freq = "freq",
+#'   totcode = "Total"
+#' )
+#' batch <- tab_arb(
+#'   arb_filename = file.path(work_dir, "example.arb"),
+#'   tab_filename = paths$tab_filename,
+#'   rda_filename = paths$rda_filename,
+#'   hst_filename = paths$hst_filename,
+#'   explanatory_vars = c("region", "size"), value = "value",
+#'   safety_rules = "MAN(10)", suppress = "MOD(1,5,1,0,0)",
+#'   output_names = file.path(work_dir, "protected.csv"),
+#'   output_type = "4"
+#' )
+#' result <- run_arb(batch$arb_filename, import = TRUE, verbose = FALSE)
+#' str(result)
+#' unlink(work_dir, recursive = TRUE)
 #' @aliases run_tauargus
 #'
 #' @importFrom dplyr %>%

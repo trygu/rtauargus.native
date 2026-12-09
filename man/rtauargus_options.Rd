@@ -19,6 +19,12 @@ noms des options à réinitialiser, séparés par des virgules. Si
 aucun nom n'est spécifié, toutes les options du package seront
 réinitialisées. Le préfixe \code{"rtauargus."} est facultatif.}
 }
+\value{
+\code{rtauargus_options()} returns a named list of the current
+package options and their values. \code{reset_rtauargus_options()} resets
+the requested options and invisibly returns the resulting named list
+of all current package options.
+}
 \description{
 Manages (displays, modifies, resets) the options of rtauargus package. \cr
 Gère les options du package (affiche, modifie, réinitialise).

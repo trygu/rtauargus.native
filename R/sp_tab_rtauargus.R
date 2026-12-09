@@ -75,47 +75,37 @@ auto_limit <- function(dfs, totcode, hrcfiles = NULL) {
 #' whether or not the cell has to be masked according to Tau-Argus
 #'
 #' @examples
-#'\dontrun{
-#' #Please don't forget to specify the localisation of Tau-Argus in your computer
-#' set_tauargus_exe("C:/path/to/TauArgus/TauArgus.exe")
-#'
-#' data(datatest1)
-#' expl_vars <- c("A10", "treff","type_distrib","cj")
-#'
-#' res_dim4 <- tab_rtauargus4(
-#'   tabular = datatest1,
-#'   files_name = "datatest1",
-#'   dir_name = "tauargus_files",
-#'   explanatory_vars = expl_vars,
-#'   totcode = setNames(rep("Total", 4), expl_vars),
-#'   secret_var = "is_secret_prim",
-#'   value = "pizzas_tot_abs",
-#'   freq = "nb_obs_rnd",
-#'   verbose = TRUE,
-#'   nb_tab_option = "min",
-#'   verbose = TRUE
-#' )
-#'
-#' # With a data of 5 variables
-#'
-#' data(datatest2)
-#' expl_vars <- c("A10", "treff","type_distrib","cj","nuts1")
-#'
-#' res_dim5 <- tab_rtauargus4(
-#'   tabular = datatest2,
-#'   files_name = "datatest2",
-#'   dir_name = "tauargus_files",
-#'   explanatory_vars = expl_vars,
-#'   totcode = setNames(rep("Total", 5), expl_vars),
-#'   secret_var = "is_secret_prim",
-#'   value = "pizzas_tot_abs",
-#'   freq = "nb_obs_rnd",
-#'   verbose = TRUE,
-#'   nb_tab_option = "min", # split into the minimum of tables.
-#'   verbose = TRUE,
-#'   suppress = "GH(1,100)" # We use hypercube to save time.
-#' )
+#' work_dir <- tempfile("tauargus_example_")
+#' dir.create(work_dir)
+#' # Build an additive four-dimensional table, including its margins.
+#' explanatory <- c("A", "B", "C", "D")
+#' detail <- expand.grid(A = c("a1", "a2"), B = c("b1", "b2"),
+#'                       C = c("c1", "c2"), D = c("d1", "d2"),
+#'                       stringsAsFactors = FALSE)
+#' detail$value <- 100 * seq_len(nrow(detail))
+#' detail$freq <- c(2, rep(10, nrow(detail) - 1))
+#' tab <- expand.grid(A = c("a1", "a2", "Total"),
+#'                    B = c("b1", "b2", "Total"),
+#'                    C = c("c1", "c2", "Total"),
+#'                    D = c("d1", "d2", "Total"), stringsAsFactors = FALSE)
+#' for (measure in c("value", "freq")) {
+#'   tab[[measure]] <- vapply(seq_len(nrow(tab)), function(i) {
+#'     keep <- rep(TRUE, nrow(detail))
+#'     for (v in explanatory) {
+#'       if (tab[[v]][i] != "Total") keep <- keep & detail[[v]] == tab[[v]][i]
+#'     }
+#'     sum(detail[[measure]][keep])
+#'   }, numeric(1))
 #' }
+#' tab$primary <- tab$freq > 0 & tab$freq < 3
+#' result <- tab_rtauargus4(
+#'   tabular = tab, dir_name = work_dir, explanatory_vars = explanatory,
+#'   totcode = setNames(rep("Total", 4), explanatory),
+#'   secret_var = "primary", value = "value", freq = "freq",
+#'   nb_tab_option = "min", verbose = FALSE
+#' )
+#' str(result)
+#' unlink(work_dir, recursive = TRUE)
 #' @importFrom stats setNames
 #' @importFrom dplyr select filter mutate
 #' @importFrom sdcHierarchies hier_import hier_convert

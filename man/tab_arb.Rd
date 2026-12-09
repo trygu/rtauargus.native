@@ -135,22 +135,34 @@ autant de valeurs que de tabulations.)
 }
 
 \examples{
-\dontrun{
-# creating arb file
-infos_arb <- tab_arb(
-  arb_filename = "path/tab1.arb",
-  tab_filename = "path/tab1.tab",
-  rda_filename = "path/tab1.rda",
-  explanatory_vars = c("REGION", "CJ"),
-  value = "CA",
-  safety_rules = "NK(1,85)|FREQ(3,10)",
-  suppress = "GH(1,100)",
-  output_names = "path/tab1.csv",
-  output_options = "AS+SE+",
+work_dir <- tempfile("tauargus_example_")
+dir.create(work_dir)
+tab <- data.frame(
+  region = rep(c("01", "02", "Total"), each = 3),
+  size = rep(c("small", "large", "Total"), 3),
+  value = c(100, 50, 150, 30, 20, 50, 130, 70, 200),
+  freq = c(10, 5, 15, 2, 5, 7, 12, 10, 22)
+)
+tab$primary <- tab$freq > 0 & tab$freq < 3
+paths <- tab_rda(
+  tabular = tab,
+  tab_filename = file.path(work_dir, "example.tab"),
+  rda_filename = file.path(work_dir, "example.rda"),
+  hst_filename = file.path(work_dir, "example.hst"),
+  explanatory_vars = c("region", "size"),
+  secret_var = "primary", value = "value", freq = "freq",
+  totcode = "Total"
+)
+batch <- tab_arb(
+  arb_filename = file.path(work_dir, "example.arb"),
+  tab_filename = paths$tab_filename,
+  rda_filename = paths$rda_filename,
+  hst_filename = paths$hst_filename,
+  explanatory_vars = c("region", "size"), value = "value",
+  safety_rules = "MAN(10)", suppress = "MOD(1,5,1,0,0)",
+  output_names = file.path(work_dir, "protected.csv"),
   output_type = "4"
 )
-# show the content of the file in console
-# visualisation du contenu du fichier dans la console
-file.show(infos_arb$arb_filename, pager = "console")
-}
+readLines(batch$arb_filename)
+unlink(work_dir, recursive = TRUE)
 }

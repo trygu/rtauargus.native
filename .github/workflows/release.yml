@@ -133,6 +133,10 @@ jobs:
         shell: bash
         run: tauargus-engine/scripts/stage-r-package.sh --merge-into "$GITHUB_WORKSPACE"
 
+      - name: Check CRAN manual-review requirements
+        shell: bash
+        run: Rscript tools/check-cran-manual.R
+
       # Build the release source tarball (with vignettes).
       - name: Build the rtauargus.native source package
         shell: bash

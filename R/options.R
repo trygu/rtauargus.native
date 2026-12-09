@@ -159,6 +159,11 @@ df_op.rtauargus <- function(html = FALSE) {
 #'   aucun nom n'est spécifié, toutes les options du package seront
 #'   réinitialisées. Le préfixe `"rtauargus."` est facultatif.
 #'
+#' @return `rtauargus_options()` returns a named list of the current
+#'   package options and their values. `reset_rtauargus_options()` resets
+#'   the requested options and invisibly returns the resulting named list
+#'   of all current package options.
+#'
 #' @section List of options:
 #' \tabular{lll}{
 #'  **Option**                  \tab  **Default Value**                                    \tab **Function**   \cr
