@@ -341,7 +341,8 @@ apriori_batch <- function(ntab, hst_names, sep = ',', ignore_err = 0 , exp_triv 
 #'
 #' # Content of the created file visible in the R console
 #' # (Visualisation du contenu du fichier dans la console)
-#' file.show(infos_arb$arb_filename, pager = "console")
+#' readLines(infos_arb$arb_filename)
+#' unlink(infos_arb$arb_filename)
 #' @export
 
 micro_arb <- function(arb_filename     = NULL,

@@ -274,9 +274,7 @@ res <-
   )
 
 # Content of output files/visualisation des fichiers produits
-file.show(
-  res$asc_filename, res$rda_filename,
-  header = unlist(res),
-  pager = "internal"
-)
+readLines(res$asc_filename)
+readLines(res$rda_filename)
+unlink(unlist(res))
 }

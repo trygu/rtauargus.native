@@ -1,6 +1,6 @@
 Package: rtauargus.native
 Type: Package
-Title: Using Tau-Argus from R
+Title: Statistical Disclosure Control Using 'Tau-Argus'
 Language: fr
 Version: 1.3.6-0.8.7
 Depends: R (>= 4.1.0)
@@ -73,8 +73,9 @@ Authors@R: c(
     ),
     person(
     "Peter-Paul", "de Wolf",
+    email = "pp.dewolf@cbs.nl",
     role = "ctb",
-    comment = "Tau-Argus core, HiTaS and rounder"
+    comment = "HiTaS modular approach and Tau-Argus C code (Statistics Netherlands)"
     ),
     person(
     "Anco", "Hundepool",
@@ -83,8 +84,19 @@ Authors@R: c(
     ),
     person(
     "Sarah", "Giessing",
+    email = "sarah.giessing@destatis.de",
     role = "ctb",
-    comment = "GHMITER and audit"
+    comment = "GHMITER hypercube method (Destatis)"
+    ),
+    person(
+    "Dietz", "Repsilber",
+    role = "ctb",
+    comment = "GHMITER hypercube method (Destatis)"
+    ),
+    person(
+    family = "IT Nordrhein-Westfalen",
+    role = "cph",
+    comment = "GHMITER"
     ),
     person(
     "Jordi", "Castro",
@@ -97,14 +109,25 @@ Authors@R: c(
     comment = "CSP library"
     ),
     person(
-    family = "ERGO-Code",
-    role = "ctb",
-    comment = "HiGHS solver"
+    "M.D.", "Montes de Oca",
+    role = c("ctb", "cph"),
+    comment = "CSP library"
     ),
-    person("Statistics Netherlands", role = c("ctb", "cph"), comment = "Tau-Argus core, HiTaS and rounder"),
-    person("M.D.", "Montes de Oca", role = c("ctb", "cph"), comment = "CSP library"),
-    person("J.J.", "Salazar", role = c("ctb", "cph"), comment = "CSP and CRP libraries"),
-    person("HiGHS", role = c("ctb", "cph"), comment = "Bundled HiGHS solver")
+    person(
+    "J.J.", "Salazar",
+    role = c("ctb", "cph"),
+    comment = "CSP and CRP libraries"
+    ),
+    person(
+    "Statistics Netherlands",
+    role = c("ctb", "cph"),
+    comment = "Tau-Argus core, HiTaS and rounder"
+    ),
+    person(
+    family = "ERGO-Code",
+    role = c("ctb", "cph"),
+    comment = "HiGHS solver, IPX and BasicLU"
+    )
     )
 Description: Protects statistical tables using the native Tau-Argus
     engine and the HiGHS solver, both bundled in the distribution.

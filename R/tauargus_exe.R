@@ -60,16 +60,22 @@
 #' so. If nothing is found, the stored (invalid) path is returned.
 #'
 #' @examples
-#' \dontrun{
-#' # current session only
-#' set_tauargus_exe("C:/TauArgus/TauArgus4.2.3/TauArgus.exe")
+#' # current session only, pointing at a temporary dummy executable
+#' exe <- file.path(tempdir(), "TauArgus4.2.3", "TauArgus.exe")
+#' dir.create(dirname(exe), showWarnings = FALSE)
+#' file.create(exe)
+#' set_tauargus_exe(exe)
 #'
-#' # saved in .Renviron for future sessions
-#' set_tauargus_exe("C:/TauArgus/TauArgus4.2.3/TauArgus.exe", install = TRUE)
+#' # the session location can be changed at any time
+#' set_tauargus_exe("C:/TauArgus/TauArgus4.2.3/TauArgus.exe",
+#'                  check = FALSE)
 #'
 #' get_tauargus_exe()
-#' }
 #'
+#' # the example leaves the session variables set; restore them
+#' Sys.unsetenv("TAUARGUS_EXE")
+#' options(rtauargus.tauargus_exe = NULL)
+
 #' @export
 #' @rdname tauargus_exe
 

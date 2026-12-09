@@ -315,48 +315,26 @@ write_rda_tab <- function(info_vars) {
 #' au préalable.)
 #'
 #' @examples
-#' \dontrun{
-#' # donnees fictives
-#'
-#' tab <-data.frame(
-#'  category       = c( "A" ,   "B",   "C",   "D",   "E",   "F"),
-#'  size           = c("tr1", "tr3", "tr2", "tr1", "tr1", "tr2"),
-#'  area           = c( "07",  "01",  "04",  "06",  "02",  "06"),
-#'  income         = c(  100,     4,     7,    14,    42,    85),
-#'  freq           = c(    2,     6,     8,    45,   100,     1),
-#'  max            = c(   54,     2,     1,    13,    19,    85),
-#'  primary_secret = c( TRUE, FALSE, FALSE,  TRUE, FALSE,  TRUE),
-#'  cost           = c(   NA,    NA,    NA,     1,     5,    NA)
+#' work_dir <- tempfile("tauargus_example_")
+#' dir.create(work_dir)
+#' tab <- data.frame(
+#'   region = rep(c("01", "02", "Total"), each = 3),
+#'   size = rep(c("small", "large", "Total"), 3),
+#'   value = c(100, 50, 150, 30, 20, 50, 130, 70, 200),
+#'   freq = c(10, 5, 15, 2, 5, 7, 12, 10, 22)
 #' )
-#'
-#' # rda creation
-#'
-#' files_names <-
-#'  tab_rda(
-#'   tabular          = tab,
-#'   tab_filename     = "tauargus_files/file.tab",
-#'   rda_filename     = "tauargus_files/file.rda",
-#'   hst_filename     = "tauargus_files/file.hst",
-#'   hrc              = c(category = "category.hrc"),
-#'   explanatory_vars = c("category" , "size", "area"),
-#'   secret_var       = "primary_secret",
-#'   cost_var         = "cost"
-#'   totcode          = c(
-#'     category = "global",
-#'     size     = "total",
-#'     area     = "global"
-#'   ),
-#'   value            = "income",
-#'   freq             = "freq"
+#' tab$primary <- tab$freq > 0 & tab$freq < 3
+#' paths <- tab_rda(
+#'   tabular = tab,
+#'   tab_filename = file.path(work_dir, "example.tab"),
+#'   rda_filename = file.path(work_dir, "example.rda"),
+#'   hst_filename = file.path(work_dir, "example.hst"),
+#'   explanatory_vars = c("region", "size"),
+#'   secret_var = "primary", value = "value", freq = "freq",
+#'   totcode = "Total"
 #' )
-#'
-#' # Viewing product files
-#' file.show(
-#'  res$rda_filename,
-#'   header = unlist(res),
-#'   pager = "internal"
-#' )
-#' }
+#' readLines(paths$rda_filename)
+#' unlink(work_dir, recursive = TRUE)
 #' @importFrom dplyr %>%
 #' @importFrom dplyr mutate
 #' @importFrom dplyr arrange

@@ -216,7 +216,7 @@ reduce_dims <- function(
           }
 
           if (choice_3_var$max_row > limit){
-            cat(c("Warning when choosing variables:
+            message(paste0("Warning when choosing variables:
 The limit of ",limit," cannot be achieved.
 The largest table has ",choice_3_var$max_row," rows.\n"))
           }
@@ -228,7 +228,7 @@ The largest table has ",choice_3_var$max_row," rows.\n"))
           v4 <- choice_4_var$vars[[4]]
 
           if (choice_4_var$max_row > limit){
-            cat(c("Warning when choosing variables:
+            message(paste0("Warning when choosing variables:
 The limit of ",limit," cannot be achieved.
 The largest table has ",choice_4_var$max_row," rows.\n"))
           }
@@ -290,7 +290,7 @@ Reducing from 5 to 4...\n")
         v2 <- choice_2_var$vars[[2]]
 
         if (choice_2_var$max_row > limit){
-          cat(c("Warning when choosing variables:
+          message(paste0("Warning when choosing variables:
 The limit of ",limit," cannot be achieved.
 The largest table has ",choice_2_var$max_row," rows.\n"))
         }
@@ -397,7 +397,7 @@ Reducing from 4 to 3...\n")
       max_row <- max(sapply(res$tabs, nrow))
 
       if (max_row > limit){
-        cat(c("Warning after splitting :
+        message(paste0("Warning after splitting :
 The limit of ",limit," cannot be achieved.
 The largest table has ",max_row," rows.\n\n"))
       }

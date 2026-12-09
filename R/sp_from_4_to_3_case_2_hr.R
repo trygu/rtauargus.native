@@ -85,7 +85,7 @@ from_4_to_3_case_2_hr <- function(
                                sep = sep)
     }
     else {
-      print(paste("Index", i, "is out of bounds for codes_split."))
+      message("Index ", i, " is out of bounds for codes_split.")
       return(NULL)
     }
   }

@@ -103,10 +103,12 @@
 #' )
 #'
 #' tmp_file <- write_hrc(df_naf, c("A88", "A21", "A10"))
-#' file.show(tmp_file, pager = "console")
+#' readLines(tmp_file)
+#' unlink(tmp_file)
 #'
 #' tmp_file <- write_hrc(df_naf, c("A88", "A10"), hierleadstring = ":")
-#' file.show(tmp_file, pager = "console")
+#' readLines(tmp_file)
+#' unlink(tmp_file)
 #'
 #' # Hierarchy with varying depth  ...............
 #'
@@ -116,11 +118,15 @@
 #'   niv3 = c("A1x", "A1y",  NA  ,  NA  , "C1" ,  NA )
 #' )
 #'
-#' tmp_file <- write_hrc(df, c("niv3", "niv2", "niv1"))
-#' file.show(tmp_file, pager = "console")
+#' # Missing hierarchy levels are imputed, with an expected warning.
+#' tmp_file <- suppressWarnings(write_hrc(df, c("niv3", "niv2", "niv1")))
+#' readLines(tmp_file)
+#' unlink(tmp_file)
 #'
-#' tmp_file <- write_hrc(df, c("niv3", "niv2", "niv1"), compact = FALSE)
-#' file.show(tmp_file, pager = "console")
+#' tmp_file <- suppressWarnings(
+#'   write_hrc(df, c("niv3", "niv2", "niv1"), compact = FALSE))
+#' readLines(tmp_file)
+#' unlink(tmp_file)
 #'
 #' @export
 
