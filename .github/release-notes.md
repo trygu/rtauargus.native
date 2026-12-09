@@ -12,6 +12,16 @@ uses EUPL-1.2 and retains the original component notices in `LICENSES` and
 `COPYRIGHTS`. Its R package version combines the imported INSEE version
 with the native release version; the release tag identifies the native version.
 
+What's new in 0.8.8:
+
+- `run_arb()` no longer rejects the special cost codes `-1`, `-2` and
+  `-3` (e.g. `micro_rtauargus(cost_var = "-1")`) as missing metadata
+  variables; the engine interprets them as special cost values.
+- Imported from upstream: `TAUARGUS_EXE` / `.Renviron` and
+  `set_tauargus_exe()` / `get_tauargus_exe()` replace the hard-coded
+  Tau-Argus location. The engine runs batches in process, so the
+  executable location is kept for backward compatibility only.
+
 Install from this release (prebuilt, no compiler; R @RVERSION@):
 
 Windows:
