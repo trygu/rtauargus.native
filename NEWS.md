@@ -7,26 +7,24 @@ editor_options:
     wrap: 72
 ---
 
-## rtauargus (development version)
+## rtauargus 1.3.6-0.8.8
 
-- The location of Tau-Argus no longer defaults to a hard-coded `Y:/` path.
-It is now read from the `TAUARGUS_EXE` environment variable (e.g. defined in
-`.Renviron`).
+[12/2026]
 
-- New `set_tauargus_exe()` to set the location for the session or save it in
-`.Renviron` (`install = TRUE`), and `get_tauargus_exe()` to retrieve it
-(from the session environment, or else from `.Renviron`).
+`run_arb()` no longer rejects the special cost codes `-1`, `-2` and
+`-3` as missing metadata variables. They are special cost values
+interpreted by the engine, not variable names, so a batch using them
+(e.g. `micro_rtauargus(cost_var = "-1")`) now runs instead of stopping
+with "Variable(s) specified(s) missing(s) in the metadata file (rda)".
 
-- If `TAUARGUS_EXE` is not set, Tau-Argus is searched for automatically
-(on the `PATH` and in the usual install locations; the most recent version is
-used). If it still cannot be found, `run_arb()` opens a file chooser in
-interactive sessions to select TauArgus.exe, and offers to save it in
-`.Renviron`.
-
-- The location of Tau-Argus is validated: `set_tauargus_exe()` stops if the
-file does not exist or is a folder (`check = FALSE` to store it anyway), and
-if `TAUARGUS_EXE` points to a missing file, the automatic search is used
-instead, with a message.
+Imported from upstream, the Tau-Argus location is now read from the
+`TAUARGUS_EXE` environment variable (or `.Renviron`) instead of a
+hard-coded `Y:/` path. `set_tauargus_exe()` stores it for the session
+or in `.Renviron`; `get_tauargus_exe()` retrieves it, optionally
+detecting an installation on the `PATH` or in the usual locations and
+offering a file chooser as a fallback. The native engine runs batches
+in process, so in this package the executable location is kept for
+backward compatibility only and is not used to launch Tau-Argus.
 
 ## rtauargus 1.3.6-0.6.5
 
