@@ -353,6 +353,9 @@ run_arb <- function(
     unlist() %>%
     unique()
   used_vars <- used_vars[!used_vars %in% c("Freq", "")]
+  # les codes sentinelles -1/-2/-3 (couts speciaux, shadow) sont traites
+  # comme tels par le moteur (engine_run.R) ; ce ne sont pas des variables.
+  used_vars <- used_vars[!used_vars %in% c("-1", "-2", "-3")]
 
   rda_vars <- vars_micro_rda(infos_arb$openmetadata)
 
