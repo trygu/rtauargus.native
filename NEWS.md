@@ -7,6 +7,21 @@ editor_options:
     wrap: 72
 ---
 
+## rtauargus 1.3.6-0.9.0
+
+[12/2026]
+
+The engine solver is upgraded from HiGHS 1.15.1 to 1.16.1.
+Suppression runs are faster (about 1.3x on a T4 MOD workload in
+benchmarks); `tauargus_engine_meta()` reports the new version.
+Some MIP-based runs select a different optimal solution than
+0.8.8; on tested workloads the result moves closer to legacy
+tau-ARGUS.
+
+The engine now zero-fills the result of solution and basis queries
+that return no solution or basis, instead of reading uninitialized
+memory. Published output is unchanged.
+
 ## rtauargus 1.3.6-0.8.8
 
 [12/2026]
