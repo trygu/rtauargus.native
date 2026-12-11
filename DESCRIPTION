@@ -2,7 +2,7 @@ Package: rtauargus.native
 Type: Package
 Title: Statistical Disclosure Control Using 'Tau-Argus'
 Language: fr
-Version: 1.3.6-0.8.8
+Version: 1.3.6-0.9.0
 Depends: R (>= 4.1.0)
 Imports:
     purrr (>= 0.2),
@@ -154,5 +154,5 @@ Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
 Config/rtauargus/upstream-version: 1.3.6
 Config/rtauargus/upstream-revision: 4228600c27b6be8eb6b6218ad502a1e623f68d88
-Config/tauargus/native-version: 0.8.8
+Config/tauargus/native-version: 0.9.0
 Config/tauargus/linkage: static

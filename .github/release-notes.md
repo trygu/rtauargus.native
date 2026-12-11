@@ -22,6 +22,15 @@ What's new in 0.8.8:
   Tau-Argus location. The engine runs batches in process, so the
   executable location is kept for backward compatibility only.
 
+What's new in 0.9.0:
+
+- Solver upgraded to HiGHS 1.16.1: faster suppression runs, and
+  MIP results closer to legacy tau-ARGUS. Some workloads may pick
+  a different (equally optimal) solution than 0.8.8.
+- Engine fix: solution and basis queries now zero-fill when the
+  solver returns no solution or basis, instead of reading
+  uninitialized memory. Published output is unchanged.
+
 Install from this release (prebuilt, no compiler; R @RVERSION@):
 
 Windows:
