@@ -7,6 +7,16 @@ editor_options:
     wrap: 72
 ---
 
+## rtauargus 1.3.6-0.9.1
+
+[12/2026]
+
+The engine now protects the combined contribution of two
+non-singleton frequency-unsafe cells in a row when MOD's MinFreq
+option is enabled (upstream tauhitas issue #307). The count-bounds
+fix suppresses the needed secondary cells; no other behaviour
+changes.
+
 ## rtauargus 1.3.6-0.9.0
 
 [12/2026]

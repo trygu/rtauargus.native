@@ -31,6 +31,13 @@ What's new in 0.9.0:
   solver returns no solution or basis, instead of reading
   uninitialized memory. Published output is unchanged.
 
+What's new in 0.9.1:
+
+- Engine fix: MOD with MinFreq enabled now protects the combined
+  contribution of two non-singleton frequency-unsafe cells in a
+  row by suppressing the needed secondary cells (upstream tauhitas
+  issue #307).
+
 Install from this release (prebuilt, no compiler; R @RVERSION@):
 
 Windows:
